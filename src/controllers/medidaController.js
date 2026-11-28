@@ -12,7 +12,7 @@ function buscarUltimasMedidas(req, res) {
         if (resultado.length > 0) {
             res.status(200).json(resultado);
         } else {
-            res.status(204).send("Nenhum resultado encontrado!")
+            res.status(200).json([])
         }
     }).catch(function (erro) {
         console.log(erro);
@@ -32,7 +32,7 @@ function buscarMedidasEmTempoReal(req, res) {
         if (resultado.length > 0) {
             res.status(200).json(resultado);
         } else {
-            res.status(204).send("Nenhum resultado encontrado!")
+            res.status(200).json([])
         }
     }).catch(function (erro) {
         console.log(erro);

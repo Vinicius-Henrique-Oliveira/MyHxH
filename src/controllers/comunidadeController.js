@@ -9,7 +9,7 @@ function publicar(req, res) {
 
     comunidadeModel.publicar(idUsuario, mensagem, categoria, spoiler, fotos)
         .then(function (resultado) {
-            res.json(resultado);
+            res.status(200).json(resultado);
         })
         .catch(function(erro) {
             console.log(erro);
@@ -23,7 +23,7 @@ function listar(req, res) {
             if (resultado.length > 0) {
                 res.status(200).json(resultado);
             } else {
-                res.status(204).send("Nenhum resultado encontrado!");
+                res.status(200).json([]);
             }
         })
         .catch(function (erro) {

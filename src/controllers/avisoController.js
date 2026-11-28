@@ -5,7 +5,7 @@ function listar(req, res) {
         if (resultado.length > 0) {
             res.status(200).json(resultado);
         } else {
-            res.status(204).send("Nenhum resultado encontrado!")
+            res.status(200).json([])
         }
     }).catch(function (erro) {
         console.log(erro);
@@ -23,7 +23,7 @@ function listarPorUsuario(req, res) {
                 if (resultado.length > 0) {
                     res.status(200).json(resultado);
                 } else {
-                    res.status(204).send("Nenhum resultado encontrado!");
+                    res.status(200).json([]);
                 }
             }
         )
@@ -48,7 +48,7 @@ function pesquisarDescricao(req, res) {
                 if (resultado.length > 0) {
                     res.status(200).json(resultado);
                 } else {
-                    res.status(204).send("Nenhum resultado encontrado!");
+                    res.status(200).json([]);
                 }
             }
         ).catch(
@@ -70,12 +70,12 @@ function publicar(req, res) {
     } else if (descricao == undefined) {
         res.status(400).send("A descrição está indefinido!");
     } else if (idUsuario == undefined) {
-        res.status(403).send("O id do usuário está indefinido!");
+        res.status(400).send("O id do usuário está indefinido!");
     } else {
         avisoModel.publicar(titulo, descricao, idUsuario)
             .then(
                 function (resultado) {
-                    res.json(resultado);
+                    res.status(200).json(resultado);
                 }
             )
             .catch(
@@ -95,7 +95,7 @@ function editar(req, res) {
     avisoModel.editar(novaDescricao, idAviso)
         .then(
             function (resultado) {
-                res.json(resultado);
+                res.status(200).json(resultado);
             }
         )
         .catch(
@@ -114,7 +114,7 @@ function deletar(req, res) {
     avisoModel.deletar(idAviso)
         .then(
             function (resultado) {
-                res.json(resultado);
+                res.status(200).json(resultado);
             }
         )
         .catch(

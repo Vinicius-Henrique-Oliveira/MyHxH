@@ -29,11 +29,11 @@ function cadastrar(req, res) {
   empresaModel.buscarPorCnpj(cnpj).then((resultado) => {
     if (resultado.length > 0) {
       res
-        .status(401)
+        .status(400)
         .json({ mensagem: `a empresa com o cnpj ${cnpj} já existe` });
     } else {
       empresaModel.cadastrar(razaoSocial, cnpj).then((resultado) => {
-        res.status(201).json(resultado);
+        res.status(200).json(resultado);
       });
     }
   });

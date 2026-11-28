@@ -271,14 +271,6 @@
 
             fetch("/comunidade/listar")
                 .then(function (resposta) {
-
-                    if (resposta.status === 204) {
-
-                        feed.innerHTML = "<p class='feed-vazio'>Ainda não há publicações na comunidade.</p>";
-                        return [];
-
-                    }
-
                     return resposta.json();
                 })
                 .then(function (posts) {

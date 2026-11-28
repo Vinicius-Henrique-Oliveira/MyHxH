@@ -20,7 +20,7 @@ function autenticar(req, res) {
                     if (resultadoAutenticar.length == 1) {
                         console.log(resultadoAutenticar);
 
-                        res.json({
+                        res.status(200).json({
                             id: resultadoAutenticar[0].id,
                             email: resultadoAutenticar[0].email,
                             nome: resultadoAutenticar[0].nome,
@@ -28,7 +28,7 @@ function autenticar(req, res) {
                         });
 
                     } else {
-                        res.status(403).send("Nenhuma conta encontrada com essas credenciais");
+                        res.status(400).send("Nenhuma conta encontrada com essas credenciais");
                     }
                 }
                 
@@ -62,7 +62,7 @@ function cadastrar(req, res) {
         usuarioModel.cadastrar(nome, email, senha)
             .then(
                 function (resultado) {
-                    res.json(resultado);
+                    res.status(200).json(resultado);
                 }
             ).catch(
                 function (erro) {

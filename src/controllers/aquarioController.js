@@ -7,7 +7,7 @@ function buscarAquariosPorEmpresa(req, res) {
     if (resultado.length > 0) {
       res.status(200).json(resultado);
     } else {
-      res.status(204).json([]);
+      res.status(200).json([]);
     }
   }).catch(function (erro) {
     console.log(erro);
@@ -30,7 +30,7 @@ function cadastrar(req, res) {
 
     aquarioModel.cadastrar(descricao, idUsuario)
       .then((resultado) => {
-        res.status(201).json(resultado);
+        res.status(200).json(resultado);
       }
       ).catch((erro) => {
         console.log(erro);
