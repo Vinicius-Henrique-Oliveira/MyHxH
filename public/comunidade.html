@@ -260,7 +260,7 @@
                     carregarPosts();
                 })
                 .catch(erro => {
-                    console.log("DEU ERRO AAAAAAAAAEU NAO AGUENTO MAIS", erro);
+                    console.log("Erro", erro);
                     alert("Não foi possível publicar.");
                 });
         }
@@ -312,7 +312,7 @@
                             <div class="cartao-publicacao">
                                 <div class="cabecalho-publicacao">
                                     <div class="autor-publicacao">
-                                        <img src="./assets/imgs/gonIcon.png" alt="Avatar de ${post.nome}" />
+                                        <img src="./assets/imgs/gonIcon.png"/>
                                         <div>
                                             <strong>${post.nome}</strong>
                                             <span>${dataPublicacao} · ${post.categoria} · ${spoilerTexto}</span>
@@ -341,7 +341,7 @@
             const idUsuario = sessionStorage.ID_USUARIO;
 
             if (!idUsuario) {
-                alert("Você precisa estar logado para responder o quiz.")
+                alert("Você precisa estar logado para ter acesso a dashboard.")
                 window.location.href = 'login.html'
                 return;
 

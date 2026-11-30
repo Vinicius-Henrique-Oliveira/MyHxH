@@ -188,13 +188,12 @@
 
     const idUsuario = sessionStorage.ID_USUARIO;
 
-    /* if (!idUsuario) {
+    if (!idUsuario) {
 
       alert("Você precisa estar logado para acessar a dashboard!");
       
       window.location.replace("login.html");
     }
- */
 
     fetch("/dashboard/dashboard")
       .then(function (res) {

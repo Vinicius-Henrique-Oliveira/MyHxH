@@ -46,6 +46,22 @@ CREATE TABLE personagem (
 		REFERENCES pergunta(id)
 );
 
+CREATE TABLE arco (
+	id INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(45) NOT NULL,
+    fk_pergunta INT NOT NULL,
+    FOREIGN KEY (fk_pergunta)
+		REFERENCES pergunta(id)
+);
+
+CREATE TABLE trupe_fantasma (
+	id INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(45) NOT NULL,
+    fk_pergunta INT NOT NULL,
+    FOREIGN KEY (fk_pergunta)
+		REFERENCES pergunta(id)
+);
+
 CREATE TABLE resposta (
     id INT PRIMARY KEY AUTO_INCREMENT,
     resposta VARCHAR(45),
@@ -65,6 +81,22 @@ INSERT INTO personagem (nome, fk_pergunta) VALUES
 ('Netero', 1),
 ('Hisoka', 1),
 ('Meruem', 1);
+
+INSERT INTO arco (nome, fk_pergunta) VALUES
+('Exame-Hunter', 2),
+('Torre-Celestial', 2),
+('Yorknew-City', 2),
+('Greed-Island', 2),
+('Formigas-Quimera', 2),
+('Eleição', 2);
+
+INSERT INTO trupe_fantasma (nome, fk_pergunta) VALUES
+('Chrollo', 3),
+('Feitan', 3),
+('Machi', 3),
+('Nobunaga', 3),
+('Shizuku', 3),
+('Phinks', 3);
 
 INSERT INTO pergunta (id, enunciado, ordem_exibicao) VALUES
 (1, 'Qual é o seu personagem favorito?', 1),
@@ -100,32 +132,34 @@ GROUP BY p.nome;
 
 CREATE VIEW arcos AS
 SELECT
-	resposta 'arco', 
-    COUNT(resposta) 'respostas'
-FROM resposta
-WHERE resposta IN ('exame-hunter', 'torre-celestial', 'yorknew-city', 'greed-island', 'formigas-quimera', 'eleicao')
-GROUP BY resposta;
+	a.nome 'arco', 
+    COUNT(r.resposta) 'respostas'
+FROM arco a
+LEFT JOIN resposta r
+	ON r.resposta = a.nome
+GROUP BY a.nome;
 
 -- ----------------------------------------------- --
 -- TODOS MEMBROS DA TRUPE E SEUS RESPECTIVOS VOTOS --
 
 CREATE VIEW trupe AS
 SELECT
-	resposta 'personagem', 
-    COUNT(resposta) 'respostas'
-FROM resposta
-WHERE resposta IN ('Chrollo', 'Feitan', 'Machi', 'Nobunaga', 'Shizuku', 'Phinks')
-GROUP BY resposta;
+	t.nome 'personagem', 
+    COUNT(r.resposta) 'respostas'
+FROM trupe_fantasma t
+LEFT JOIN resposta r
+	ON r.resposta = t.nome
+GROUP BY t.nome;
 
 -- ------------------------------ --
 -- PERSONAGEM MAIS VOTADO DO QUIZ --
 
 
 CREATE VIEW personagem_favorito AS
-SELECT 
+SELECT
 	*
 FROM personagens
-ORDER BY respostas DESC 
+ORDER BY respostas DESC
 LIMIT 1;
 
 -- ------------------------ --
@@ -149,7 +183,34 @@ FROM trupe
 ORDER BY respostas DESC 
 LIMIT 1;
 
-DELETE FROM resposta
-WHERE resposta = 'kurapika';
+-- -------------------------------------- --
+-- PORCENTAGEM DE PREFERÊNCIA PERSONAGENS --
 
-SELECT * FROM trupe_favorito;
+CREATE VIEW porcentagem_personagem AS
+SELECT 
+	TRUNCATE(p.respostas / SUM(per.respostas) * 100, 2) 'porcentagem'
+FROM personagem_favorito p
+JOIN personagens per
+	GROUP BY p.respostas;
+
+-- -------------------------------- --
+-- PORCENTAGEM DE PREFERÊNCIA ARCOS --
+    
+CREATE VIEW porcentagem_arco AS    
+SELECT 
+	TRUNCATE(a.respostas / SUM(arc.respostas) * 100, 2) 'porcentagem'
+FROM arco_favorito a
+JOIN arcos arc
+	GROUP BY a.respostas;
+    
+-- -------------------------------- --
+-- PORCENTAGEM DE PREFERÊNCIA TRUPE --
+
+CREATE VIEW porcentagem_trupe AS
+SELECT 
+	TRUNCATE(t.respostas / SUM(tru.respostas) * 100, 2) 'porcentagem'
+FROM trupe_favorito t
+JOIN trupe tru
+	GROUP BY t.respostas;
+    
+SELECT * FROM usuario;
